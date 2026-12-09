@@ -1443,7 +1443,7 @@ function listExtraItems(args)
         ctx.options[#ctx.options + 1] = {
             title = Items[k].label,
             description = locale("items.extra_description", v.min, v.max),
-            icon = string.format("%s/%s.png", ImageURL, Items[k].name),
+            icon = ItemImage(Items[k]),
             iconAnimation = Config.IconAnimation,
             onSelect = extraItemActionMenu,
             args = {
@@ -1772,8 +1772,8 @@ function ListItems(args)
         if Items[k] then
             ctx.options[#ctx.options + 1] = {
                 title = v["customName"] and v["customName"] ~= "" and v["customName"] or Items[k].label,
-                icon = string.format("%s/%s.png", ImageURL, Items[k].name),
-                image = string.format("%s/%s.png", ImageURL, Items[k].name),
+                icon = ItemImage(Items[k]),
+                image = ItemImage(Items[k]),
                 metadata = Utils.GetItemMetadata(Items[k]),
                 description = Items[k].description,
                 onSelect = itemActionMenu,

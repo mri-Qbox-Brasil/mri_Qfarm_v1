@@ -2,6 +2,16 @@ Farms = GlobalState.Farms or {}
 ColorScheme = GlobalState.UIColors or {}
 Items = exports.ox_inventory:Items()
 ImageURL = "https://cfx-nui-ox_inventory/web/images"
+
+-- Item image like ox_inventory: client.image first (full link or file in web/images), then <name>.png
+function ItemImage(item)
+    local image = item and item.client and item.client.image
+    if type(image) == "string" and image ~= "" then
+        return image:find("://", 1, true) and image or string.format("%s/%s", ImageURL, image)
+    end
+    return string.format("%s/%s.png", ImageURL, item.name)
+end
+
 local Utils = lib.require("client/utils")
 
 local QBCore = exports["qb-core"]:GetCoreObject()
@@ -584,8 +594,8 @@ local function showFarmMenu(farm)
             ctx.options[#ctx.options + 1] = {
                 title = v["customName"] and v["customName"] ~= "" and v["customName"] or item.label,
                 description = item.description,
-                icon = string.format("%s/%s.png", ImageURL, item.name),
-                image = string.format("%s/%s.png", ImageURL, item.name),
+                icon = ItemImage(item),
+                image = ItemImage(item),
                 metadata = Utils.GetItemMetadata(item, true),
                 disabled = startFarm,
                 onSelect = startFarming,
